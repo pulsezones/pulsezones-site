@@ -8,8 +8,8 @@ const errors=[];
 const reference=JSON.parse(await readFile(join(root,'locales/ru.json'),'utf8'));
 for(const lang of languages){
   const translation=JSON.parse(await readFile(join(root,'locales',lang.code+'.json'),'utf8'));
-  if(!lang.condensed&&Object.keys(translation).sort().join()!==Object.keys(reference).sort().join())errors.push(`${lang.code}: translation keys differ`);
-  for(const key of Object.keys(lang.condensed?translation:reference))if(typeof translation[key]!=='string'||!translation[key].trim())errors.push(`${lang.code}: missing translation ${key}`);
+  if(Object.keys(translation).sort().join()!==Object.keys(reference).sort().join())errors.push(`${lang.code}: translation keys differ`);
+  for(const key of Object.keys(reference))if(typeof translation[key]!=='string'||!translation[key].trim())errors.push(`${lang.code}: missing translation ${key}`);
   const path=join(out,lang.code,'index.html');
   const html=await readFile(path,'utf8');
   if(html.includes('{{t'))errors.push(`${lang.code}: untranslated token`);
