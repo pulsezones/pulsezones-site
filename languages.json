@@ -8,5 +8,9 @@
   {"code":"pl","name":"Polski","locale":"pl_PL","enabled":true},
   {"code":"tr","name":"Türkçe","locale":"tr_TR","enabled":true},
   {"code":"ka","name":"ქართული","locale":"ka_GE","enabled":true},
-  {"code":"ru","name":"Русский","locale":"ru_RU","enabled":true}
+  {"code":"ru","name":"Русский","locale":"ru_RU","enabled":true},
+  {"code":"cs","name":"Čeština","locale":"cs_CZ","condensed":true,"enabled":true},
+  {"code":"bg","name":"Български","locale":"bg_BG","condensed":true,"enabled":true},
+  {"code":"sr","name":"Srpski","locale":"sr_RS","hreflang":"sr-Latn","condensed":true,"enabled":true},
+  {"code":"hu","name":"Magyar","locale":"hu_HU","condensed":true,"enabled":true}
 ]

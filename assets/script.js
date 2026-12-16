@@ -1,5 +1,5 @@
 const zoneColors = ["#aeb6bd", "#76bddb", "#8dc884", "#e1b95e", "#e8899a"];
-const zoneLabel = document.documentElement.dataset.zoneLabel || 'Zone';
+const zoneLabel = document.documentElement.dataset.zoneLabel || 'Zone {number}';
 
 function renderZones() {
   const ageInput = document.querySelector("#age");
@@ -20,7 +20,7 @@ function renderZones() {
   document.querySelector("#max-heart-rate").textContent = String(maximum);
   resultNode.innerHTML = starts.map((start, index) => {
     const end = index === 4 ? maximum : starts[index + 1] - 1;
-    return `<div class="result-row"><span>${zoneLabel} ${index + 1}</span><span class="result-track"><i style="background:${zoneColors[index]}"></i></span><span class="result-value">${start}–${end}</span></div>`;
+    return `<div class="result-row"><span>${zoneLabel.replace('{number}', index + 1)}</span><span class="result-track"><i style="background:${zoneColors[index]}"></i></span><span class="result-value">${start}–${end}</span></div>`;
   }).join("");
 }
 

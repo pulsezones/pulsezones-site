@@ -8,8 +8,8 @@ const errors=[];
 const reference=JSON.parse(await readFile(join(root,'locales/ru.json'),'utf8'));
 for(const lang of languages){
   const translation=JSON.parse(await readFile(join(root,'locales',lang.code+'.json'),'utf8'));
-  if(Object.keys(translation).sort().join()!==Object.keys(reference).sort().join())errors.push(`${lang.code}: translation keys differ`);
-  for(const key of Object.keys(reference))if(typeof translation[key]!=='string'||!translation[key].trim())errors.push(`${lang.code}: missing translation ${key}`);
+  if(!lang.condensed&&Object.keys(translation).sort().join()!==Object.keys(reference).sort().join())errors.push(`${lang.code}: translation keys differ`);
+  for(const key of Object.keys(lang.condensed?translation:reference))if(typeof translation[key]!=='string'||!translation[key].trim())errors.push(`${lang.code}: missing translation ${key}`);
   const path=join(out,lang.code,'index.html');
   const html=await readFile(path,'utf8');
   if(html.includes('{{t'))errors.push(`${lang.code}: untranslated token`);
@@ -46,7 +46,7 @@ for(const lang of languages){
   }
   for(const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))JSON.parse(m[1]);
   if(lang.code==='en'){
-    const visible=html.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<[^>]+>/g,'').replaceAll('Русский','');
+    const visible=html.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<details class="language-switch">[\s\S]*?<\/details>/g,'').replace(/<[^>]+>/g,'');
     if(/[А-Яа-яЁё]/.test(visible))errors.push('en: Russian text remaining');
   }
   for(const other of languages)if(!html.includes(`data-language="${other.code}"`))errors.push(`${lang.code}: missing switch ${other.code}`);

@@ -42,5 +42,53 @@
         "answer": "Sì, se l’orologio trasmette la frequenza cardiaca tramite Bluetooth Low Energy con il servizio standard Heart Rate Service. Attiva la trasmissione del battito, spesso chiamata Heart Rate Broadcasting, Broadcast HR o HR sensor mode, poi seleziona l’orologio in PulseZones. La trasmissione solo tramite ANT+ e il normale abbinamento ad Android non sostituiscono questa modalità. La disponibilità dipende dal modello di orologio."
       }
     ]
+  },
+  "cs": {
+    "faq": [
+      {
+        "question": "Mohu používat hrudní pás s telefonem bez sportovních hodinek?",
+        "answer": "Ano. Kompatibilní hrudní pás s Bluetooth připojíte přímo k PulseZones na telefonu s Androidem. Během tréninku uvidíte tep i tepovou zónu. Pokud zapnete GPS, aplikace zaznamená také trasu."
+      },
+      {
+        "question": "Mohu sledovat tep v plovoucím okně nad jinými aplikacemi?",
+        "answer": "Ano. V nastavení PulseZones zapněte plovoucí okno a v Androidu povolte zobrazování nad jinými aplikacemi. S připojeným snímačem pak uvidíte tep a aktuální zónu i po přepnutí do jiné aplikace."
+      }
+    ]
+  },
+  "bg": {
+    "faq": [
+      {
+        "question": "Мога ли да ползвам Bluetooth кардио колан без спортен часовник?",
+        "answer": "Да. Свържете съвместим колан директно с PulseZones на телефона си с Android. Ще виждате текущия пулс и зоната, а при включено GPS записване ще се запази и маршрутът."
+      },
+      {
+        "question": "Мога ли да виждам пулса в плаващ прозорец над други приложения?",
+        "answer": "Да. Включете плаващия прозорец в PulseZones и разрешете показване над други приложения в Android. При свързан сензор ще виждате пулса и текущата зона, докато ползвате друго приложение."
+      }
+    ]
+  },
+  "sr": {
+    "faq": [
+      {
+        "question": "Mogu li da koristim Bluetooth grudni pojas bez sportskog sata?",
+        "answer": "Da. Povežite kompatibilan pojas direktno sa aplikacijom PulseZones na Android telefonu. Možete pratiti puls i trenutnu zonu, a uz uključeno GPS snimanje aplikacija beleži i rutu."
+      },
+      {
+        "question": "Mogu li da vidim puls u plutajućem prozoru preko drugih aplikacija?",
+        "answer": "Da. Uključite plutajući prozor u aplikaciji PulseZones i dozvolite prikaz preko drugih aplikacija u Android podešavanjima. Dok je senzor povezan, prozor prikazuje puls i trenutnu zonu."
+      }
+    ]
+  },
+  "hu": {
+    "faq": [
+      {
+        "question": "Használhatok Bluetooth-os mellkaspántot sportóra nélkül?",
+        "answer": "Igen. A kompatibilis mellkaspántot közvetlenül a PulseZones alkalmazáshoz csatlakoztathatod Androidon. Edzés közben láthatod a pulzust és a pulzuszónát, és ha bekapcsolod a GPS-rögzítést, az útvonal is elmenthető."
+      },
+      {
+        "question": "Kijelezhető a pulzus lebegő ablakban más alkalmazások fölött?",
+        "answer": "Igen. A PulseZones beállításaiban kapcsold be a lebegő ablakot, az Androidban pedig engedélyezd a más alkalmazások fölötti megjelenítést. Csatlakoztatott érzékelő mellett az ablak a pulzust és az aktuális zónát mutatja."
+      }
+    ]
   }
 }

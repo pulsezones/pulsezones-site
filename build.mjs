@@ -10,6 +10,12 @@ const supplied=process.env.SITE_URL?.trim();
 let base='';
 if(supplied){const parsed=new URL(supplied);if(parsed.protocol!=='https:')throw Error('SITE_URL must use HTTPS');base=parsed.href.replace(/\/?$/,'/');}
 const template=await readFile(join(root,'source/template.html'),'utf8');
+const condensedTemplate=template
+  .replace(/    <section class="(?:polar-alternative|training-article|author-section) section-pad"[^>]*>[\s\S]*?<\/section>\s*/g,'')
+  .replace(/<p class="app-alternative">[\s\S]*?<\/p>/,'')
+  .replace(/<a href="#why-zones">\{\{t151\}\}<\/a>/,'')
+  .replace(/<div class="reading-article method-choice">[\s\S]*?(?=<div class="calculator")/,'')
+  .replace(/          <article><h3>\{\{t(?:043|045|049|054|056|058|060|062|064|068|072|074|076)\}\}<\/h3>[^\n]*\n/g,'');
 const localeContent=JSON.parse(await readFile(join(root,'source/locale-content.json'),'utf8'));
 const scrollBootstrap=await readFile(join(root,'source/scroll-bootstrap.js'),'utf8');
 const privacyTemplate=await readFile(join(root,'source/privacy-template.html'),'utf8');
@@ -34,10 +40,14 @@ for(const lang of languages){
   for(const key of Object.keys(privacyTranslations.en))if(typeof privacy?.[key]!=='string'||!privacy[key].trim())throw Error(`Missing privacy translation ${lang.code}: ${key}`);
   const t=JSON.parse(await readFile(join(root,'locales',lang.code+'.json'),'utf8'));
   const ru=JSON.parse(await readFile(join(root,'locales/ru.json'),'utf8'));
-  for(const key of Object.keys(ru))if(typeof t[key]!=='string'||!t[key].trim())throw Error(`Missing ${lang.code}: ${key}`);
-  let html=template.replace(/\{\{(t\d+)\}\}/g,(_,key)=>{if(!t[key])throw Error(`Missing ${key}`);return esc(t[key]);});
+  if(!lang.condensed)for(const key of Object.keys(ru))if(typeof t[key]!=='string'||!t[key].trim())throw Error(`Missing ${lang.code}: ${key}`);
+  let html=(lang.condensed?condensedTemplate:template).replace(/\{\{(t\d+)\}\}/g,(_,key)=>{
+    if(typeof t[key]!=='string'||!t[key].trim())throw Error(`Missing ${lang.code}: ${key}`);
+    return esc(t[key]);
+  });
   html=html.replace('{{localeFaq}}',(localeContent[lang.code]?.faq||[]).map(({question,answer})=>`<details><summary>${esc(question)}</summary><p>${esc(answer)}</p></details>`).join(''));
-  html=html.replace('<html lang="ru">',`<html lang="${lang.hreflang||lang.code}" data-zone-label="${esc(t.t161.replace(/\s*1$/,''))}">`).replace('content="ru_RU"',`content="${lang.locale}"`);
+  const zoneLabel=t.t161.replace(/\b1\b/,'{number}');
+  html=html.replace('<html lang="ru">',`<html lang="${lang.hreflang||lang.code}" data-zone-label="${esc(zoneLabel)}">`).replace('content="ru_RU"',`content="${lang.locale}"`);
   html=html.replaceAll('href="/styles.css"','href="/assets/styles.css"').replaceAll('src="/script.js"','src="/assets/script.js"').replaceAll('/assets/','../assets/');
   const links=languages.map(l=>`<a href="../${l.code}/${base?'':'index.html'}" lang="${l.hreflang||l.code}" hreflang="${l.hreflang||l.code}" data-language="${l.code}"${l.code===lang.code?' aria-current="page"':''}>${esc(l.name)}</a>`).join('');
   const languageLabel=t.t301;
