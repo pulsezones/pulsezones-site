@@ -1,4 +1,28 @@
 {
+  "id": {
+    "faq": [
+      {
+        "question": "Bisakah saya memakai tali dada monitor detak jantung Bluetooth tanpa jam olahraga?",
+        "answer": "Ya. Hubungkan tali dada atau sensor detak jantung Bluetooth yang kompatibel langsung ke PulseZones di Android. Anda dapat melihat detak jantung dan zona secara langsung, serta merekam rute jika GPS diaktifkan."
+      },
+      {
+        "question": "Bisakah saya melihat detak jantung di jendela mengambang?",
+        "answer": "Ya. Aktifkan jendela mengambang di PulseZones dan izinkan aplikasi tampil di atas aplikasi lain di pengaturan Android. Saat sensor terhubung, jendela menampilkan detak jantung dan zona saat ini."
+      }
+    ]
+  },
+  "vi": {
+    "faq": [
+      {
+        "question": "Có thể dùng đai đo nhịp tim Bluetooth mà không cần đồng hồ thể thao không?",
+        "answer": "Có. Hãy kết nối đai ngực hoặc cảm biến nhịp tim Bluetooth tương thích trực tiếp với PulseZones trên Android. Bạn có thể xem nhịp tim, theo dõi vùng hiện tại và ghi lộ trình nếu bật GPS."
+      },
+      {
+        "question": "Có thể xem nhịp tim trong cửa sổ nổi không?",
+        "answer": "Có. Bật cửa sổ nổi trong PulseZones và cho phép hiển thị trên ứng dụng khác trong cài đặt Android. Khi cảm biến đã kết nối, cửa sổ hiển thị nhịp tim và vùng hiện tại."
+      }
+    ]
+  },
   "es": {
     "faq": [
       {

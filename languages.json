@@ -12,5 +12,7 @@
   {"code":"cs","name":"Čeština","locale":"cs_CZ","enabled":true},
   {"code":"bg","name":"Български","locale":"bg_BG","enabled":true},
   {"code":"sr","name":"Srpski","locale":"sr_RS","hreflang":"sr-Latn","enabled":true},
-  {"code":"hu","name":"Magyar","locale":"hu_HU","enabled":true}
+  {"code":"hu","name":"Magyar","locale":"hu_HU","enabled":true},
+  {"code":"id","name":"Bahasa Indonesia","locale":"id_ID","enabled":true},
+  {"code":"vi","name":"Tiếng Việt","locale":"vi_VN","enabled":true}
 ]
